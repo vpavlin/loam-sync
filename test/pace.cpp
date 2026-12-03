@@ -6,6 +6,11 @@
 #include <set>
 using namespace logos_sync;
 
+// Apps hold a Pacer and a Recent inside structs that are value-initialised with
+// `static const S k{};`. Clang refuses that when the default constructor is explicit.
+struct HolderForClang { logos_sync::catchup::Pacer p; logos_sync::catchup::Recent r; };
+static const HolderForClang kHolderForClang{};
+
 int main() {
     std::ifstream f("test/golden/pace.json");
     json v = json::parse(f);
