@@ -1,0 +1,14 @@
+{
+  "rnd": [0.5, 0, 0.999, 0.25, 0.75],
+  "_": "ops run in order; each due() result is appended to expect. rnd cycles.",
+  "ops": [
+    ["reset", 0], ["due", 5000], ["due", 11250], ["due", 12000], ["due", 15000],
+    ["due", 30000], ["same"], ["due", 45000], ["due", 90000], ["due", 104999], ["due", 105000],
+    ["diff", 106000, "p1", ["aa", "bb"]], ["due", 115000], ["due", 121000],
+    ["diff", 122000, "p1", ["aa", "bb"]], ["due", 130000], ["due", 140000], ["due", 152000],
+    ["changed", 160000], ["due", 200000], ["due", 400000], ["due", 800000], ["due", 1600000],
+    ["due", 2600000], ["due", 3600000], ["changed", 3600001], ["due", 3660001],
+    ["dueEmpty", 3700000], ["dueEmpty", 4000000], ["dueEmpty", 4060000], ["dueEmpty", 4120000], ["due", 100]
+  ],
+  "expect": [false,true,false,false,true,false,false,true,false,false,true,false,false,true,true,false,true,true,true,true,true,false,true,true,true,false]
+}

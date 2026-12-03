@@ -8,7 +8,11 @@ echo "== C++ smoke =="
 c++ -std=c++17 $INC test/smoke.cpp -lcrypto -o /tmp/logos_sync_smoke && /tmp/logos_sync_smoke
 echo "== C++ catch-up frame guard =="
 c++ -std=c++17 $INC test/catchup_guard.cpp -lcrypto -o /tmp/logos_sync_cguard && /tmp/logos_sync_cguard
+echo "== C++ pacing + addressed replies =="
+c++ -std=c++17 $INC test/pace.cpp -lcrypto -o /tmp/logos_sync_pace && /tmp/logos_sync_pace
 echo "== TS convergence =="
 node test/convergence.test.mjs
 echo "== TS signing parity =="
 node test/signing.test.mjs
+echo "== TS pacing + addressed replies =="
+node test/pace.test.mjs

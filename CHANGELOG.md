@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-03
+- **paced rounds (ADR 0021):** `Pacer` (Trickle) decides when a container opens a round:
+  an idle room goes from 40 root fingerprints per peer per 10 minutes to about one per room.
+- **addressed replies:** `fp`/`ids`/`need` replies carry `to`; others ignore them. Older
+  peers ignore the field.
+- `Recent` (skip events asked for or served a moment ago), `isRoot()`.
+- TS `respond()` now ignores malformed frames, as the C++ side does since 2026-10-10.
+
 ## 0.3.0 — 2026-08-14
 - **event authenticity (signing) landed — ADR 0008, was design-only.** Optional
   secp256k1 layer proving WHO authored an event; verification is public-key only and
